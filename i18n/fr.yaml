@@ -308,7 +308,7 @@ AC2D20.Tooltips.DamageEffect.area: L'attaque ou le danger touche une cible suppl
 AC2D20.Tooltips.DamageEffect.backlash_x: 'Chaque effet inflige X stress à l''attaquant : les blessures peuvent être physiques ou mentales, à la discrétion du GM.'
 AC2D20.Tooltips.DamageEffect.drain: L'attaquant subit 1 Fatigue pour chaque effet lancé.
 AC2D20.Tooltips.DamageEffect.intense: Si l'attaque inflige une blessure et qu'un effet est lancé, l'attaque inflige une blessure supplémentaire.
-AC2D20.Tooltips.DamageEffect.persistent_x: The attack or hazard has a lingering effect. If one or more effects are rolled, the target suffers X@s stress at the start of the affected character’s turn, for rounds equal to the number of effects rolled.
+AC2D20.Tooltips.DamageEffect.persistent_x: L'attaque ou le danger a un effet persistant. Si un ou plusieurs effets sont lancés, la cible subit X@s stress au début du tour du personnage affecté, pendant un nombre de round égal au nombre d'effets lancés.
 AC2D20.Tooltips.DamageEffect.piercing_x: L'attaque ignore X résistance pour chaque effet lancé.
 AC2D20.Tooltips.DamageEffect.snare: L'attaque ou le danger peut enchevêtrer et lier la cible. La cible ne peut entreprendre aucune action autre que d'essayer de se libérer. Nécessite un test de compétence ayant une difficulté égale au nombre d'effets roulés pour se libérer.
 AC2D20.Tooltips.DamageEffect.stun: L'attaque ou le danger empêche temporairement la cible d'agir. Si un certain nombre d'effets sont lancés qui sont égaux ou supérieurs à la capacité de résilience de la cible, la cible ne peut entreprendre aucune action lors de son prochain tour.
