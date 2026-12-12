@@ -24,6 +24,9 @@ export default class ACItem extends Item {
 
 	async deleteFocus(_index) {
 		let focuses = this.system.focuses;
+		focuses = focuses.sort(
+			(a, b) => a.title.localeCompare(b.title)
+		);
 		focuses.splice(_index, 1);
 		let updatedItem = { "_id": this.id, "system.focuses": focuses };
 		await this.update(updatedItem);
@@ -48,6 +51,28 @@ export default class ACItem extends Item {
 	/** @override */
 	prepareData() {
 		super.prepareData();
+
+		if (this.system.skill !== "" && this.system.focus === "") {
+			switch (this.system.skill) {
+				case "Academia":
+					this.system.focus = "Occultism";
+					break;
+				case "Observation":
+					this.system.focus = "Instincts";
+					break;
+				case "Persuasion":
+					this.system.focus = "Invocation";
+					break;
+				case "Resilience":
+					this.system.focus = "Discipline";
+					break;
+				case "Survival":
+					this.system.focus = "Mysticism";
+					break;
+				default:
+					break;
+			}
+		}
 	}
 
 
