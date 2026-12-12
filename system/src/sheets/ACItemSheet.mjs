@@ -133,12 +133,55 @@ export default class ACItemSheet
 				(a, b) => a.title.localeCompare(b.title)
 			);
 		}
+		else if (item.type === "spell") {
+			context.damageEffects = this._getSpellDamageEffects();
+			context.focuses = this._getSpellSkillFocuses();
+		}
 		else if (item.type === "weapon") {
 			context.damageEffects = this._getWeaponDamageEffects();
 			context.weaponQualities = this._getWeaponQualities();
 		}
 
 		return context;
+	}
+
+
+	_getSpellDamageEffects() {
+		const damageEffects = [];
+		for (const key in CONFIG.AC2D20.DAMAGE_EFFECTS) {
+			damageEffects.push({
+				active: this.item.system?.costEx?.effect[key].value ?? false,
+				hasRank: CONFIG.AC2D20.DAMAGE_EFFECT_HAS_RANK[key],
+				rank: this.item.system?.costEx?.effect[key].rank,
+				key,
+				label: CONFIG.AC2D20.DAMAGE_EFFECTS[key],
+			});
+		}
+
+		return damageEffects.sort(
+			(a, b) => a.label.localeCompare(b.label)
+		);
+	}
+
+
+	_getSpellSkillFocuses() {
+		const focuses = [];
+
+		const skillKey = this.item?.system?.skill ?? undefined;
+		if (skillKey) {
+			const skill = CONFIG.AC2D20.SKILLS.find(s => s.key === skillKey);
+
+			for (const focus of skill.focuses) {
+				focuses.push({
+					key: focus,
+					label: ac2d20.utils.getLocalizedFocusName(focus),
+				});
+			}
+
+			focuses.sort((a, b) => a.label.localeCompare(b.label));
+		}
+
+		return focuses;
 	}
 
 

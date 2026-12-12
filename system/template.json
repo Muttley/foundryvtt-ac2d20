@@ -261,14 +261,53 @@
 			"bonusChallenge": 0,
 			"complication": 20,
 			"cost": 1,
-			"costEffects": "",
+			"costEx": {
+				"effect": {
+					"area": {
+						"rank": 0,
+						"value": false
+					},
+					"backlash_x": {
+						"rank": 1,
+						"value": false
+					},
+					"drain": {
+						"rank": 0,
+						"value": false
+					},
+					"intense": {
+						"rank": 0,
+						"value": false
+					},
+					"persistent_x": {
+						"rank": 1,
+						"value": false
+					},
+					"piercing_x": {
+						"rank": 1,
+						"value": false
+					},
+					"snare": {
+						"rank": 0,
+						"value": false
+					},
+					"stun": {
+						"rank": 0,
+						"value": false
+					},
+					"vicious": {
+						"rank": 0,
+						"value": false
+					}
+				},
+				"value": 1
+			},
 			"damage": 0,
 			"damageEffects": "",
 			"damageFormula": "",
 			"damageStressType": "",
 			"difficulty": 1,
 			"duration": "",
-			"effect": "",
 			"flawed": "",
 			"focus": "",
 			"mantle": false,
@@ -284,7 +323,7 @@
 				"value": 0
 			},
 			"skill": "",
-			"spellType": "ins",
+			"spellType": "battlemagic",
 			"templates": [
 				"base"
 			]

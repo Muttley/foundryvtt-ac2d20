@@ -403,12 +403,19 @@ export default class ACActorSheet
 				if (value.title === focusName && value.isfocus) isFocus = true;
 			}
 
-			let prefAttribute = "ins";
-			if (this.actor.system.spellcastingType === "researcher") {
-				prefAttribute = "rea";
-			}
-			else if (this.actor.system.spellcastingType === "dabbler") {
-				prefAttribute = "wil";
+			let prefAttribute;
+			switch (this.actor.system.spellcastingType) {
+				case "dabbler":
+					prefAttribute = "wil";
+					break;
+				case "researcher":
+					prefAttribute = "rea";
+					break;
+				case "traditional":
+					prefAttribute = "ins";
+					break;
+				default:
+					break;
 			}
 
 			ac2d20.Dialog2d20.createDialog({

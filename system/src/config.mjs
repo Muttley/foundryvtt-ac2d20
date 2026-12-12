@@ -56,6 +56,11 @@ AC2D20.DAMAGE_EFFECTS = {
 	vicious: "AC2D20.WEAPONS.damageEffect.vicious",
 };
 
+AC2D20.SPELL_TYPES = {
+	battlefield: "AC2D20.SPELL_TYPES.battlefield",
+	ritualistic: "AC2D20.SPELL_TYPES.ritualistic",
+};
+
 AC2D20.VEHICLE_QUALITIES = {
 	cargo_x: "AC2D20.VEHICLES.QUALITIES.cargo_x",
 	cumbersome: "AC2D20.VEHICLES.QUALITIES.cumbersome",
