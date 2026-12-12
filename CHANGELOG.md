@@ -10,6 +10,7 @@
 
 ### Chores
 - [#201] Merge new translations from Crowdin
+- [#210] Merge new translations from Crowdin
 
 ---
 
