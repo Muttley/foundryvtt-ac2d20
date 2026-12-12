@@ -394,6 +394,17 @@ nav {
 	flex-direction: column;
 	border: 1px solid colors.$c-green-light;
 
+	&-spells {
+		display: grid;
+		grid-template-columns: 4fr 3fr 1fr 3fr 1fr;
+
+		&.green {
+			color: colors.$c-light;
+			background-color: colors.$c-green-light;
+			font-weight: 900;
+		}
+	}
+
 	.item {
 		border-bottom: 1px solid colors.$c-green-light;
 
