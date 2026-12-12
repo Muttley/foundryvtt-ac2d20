@@ -24,12 +24,10 @@
 	<div class="item">
 		<div class="row">
 			<div class="cell f4 green" style="background-color: #494e31;">{{localize "AC2D20.UI.Name"}}</div>
-			<div class="cell f3 align-center">{{localize "AC2D20.TEMPLATES.skill_focus"}}</div>
-			<!-- <div class="cell f2">Focus</div> -->
-			<div class="cell f1 align-center">{{localize "AC2D20.TEMPLATES.Diff"}}</div>
-			<div class="cell f3 align-center">{{localize "AC2D20.TEMPLATES.Cost"}}</div>
-			<div class="cell f1 align-center">{{localize "AC2D20.TEMPLATES.Dur"}}</div>
-			<!-- <div class="cell f1 align-center"></div> -->
+			<div class="cell f3 align-center"><strong>{{localize "AC2D20.TEMPLATES.Skill"}}</strong></div>
+			<div class="cell f1 align-center"><strong>{{localize "AC2D20.TEMPLATES.Diff"}}</strong></div>
+			<div class="cell f3 align-center"><strong>{{localize "AC2D20.TEMPLATES.Cost"}}</strong></div>
+			<div class="cell f1 align-center"><strong>{{localize "AC2D20.TEMPLATES.Dur"}}</strong></div>
 		</div>
 	</div>
 	{{#each spells as |item key|}}
@@ -50,11 +48,10 @@
 			</div>
 			<div class="cell f1 align-center">{{item.system.difficulty}}</div>
 			<div class="cell f3 roll-spell-cost clickable align-center">
-				{{item.system.cost}}<span class="cth-ico-cth"></span>
-				{{#if item.system.costEffects}}
-					{{item.system.costEffects}}
-				{{/if}}
+				{{item.system.costEx.value}}<span class="cth-ico-cth"></span>
+				{{{listDamageEffects item.system.costEx.effect}}}
 			</div>
+
 			<div class="cell f1 align-center">{{item.system.duration}}</div>
 		</div>
 

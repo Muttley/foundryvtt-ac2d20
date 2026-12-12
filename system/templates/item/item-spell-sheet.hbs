@@ -22,10 +22,27 @@
 		{{!-- Attributes Tab --}}
 		<div class="tab attributes" data-group="primary" data-tab="attributes">
 
-			<div class="resource green-field flexrow">
-				<span>
-					<label style="margin-right: 5px;">{{localize "AC2D20.TEMPLATES.Skill"}}</label>
-					<select name="system.skill">
+
+			{{!-- <div class="grid-2-columns"> --}}
+				<div class="resource-row flexrow resource">
+					<label class="resource-label">
+						{{localize "AC2D20.TEMPLATES.SpellType"}}
+					</label>
+					<select name="system.spellType">1
+						{{#select system.spellType}}
+							{{#each AC2D20.SPELL_TYPES as |type key|}}
+								<option value="{{key}}">
+									{{localize type}}
+								</option>
+							{{/each}}
+						{{/select}}
+					</select>
+				</div>
+				<div class="resource-row flexrow resource">
+					<label class="resource-label">
+						{{localize "AC2D20.TEMPLATES.Skill"}}
+					</label>
+					<select name="system.skill">1
 						{{#select system.skill}}
 							<option value="">&nbsp;</option>
 							{{#each AC2D20.SKILLS as |skill key|}}
@@ -35,40 +52,84 @@
 							{{/each}}
 						{{/select}}
 					</select>
-				</span>
-				<span>
-					<label style="margin-right: 5px;">{{localize "AC2D20.TEMPLATES.Focus"}}</label>
-					<select name="system.focus">
+				</div>
+
+				<div class="resource-row flexrow resource">
+					<label class="resource-label">
+						{{localize "AC2D20.TEMPLATES.Focus"}}
+					</label>
+					<select name="system.focus">1
 						{{#select system.focus}}
 							<option value="">&nbsp;</option>
-							{{#each (getSkillFocusList system.skill) as |focusName key|}}
-								<option value="{{key}}">{{focusName}}</option>
+							{{#each focuses as |focus key|}}
+								<option value="{{focus.key}}">
+									{{localize focus.label}}
+								</option>
 							{{/each}}
 						{{/select}}
 					</select>
-				</span>
+				</div>
+			{{!-- </div> --}}
 
+			<div class="resource-row flexrow resource">
+				<label class="resource-label">{{localize "AC2D20.TEMPLATES.Difficulty"}}</label>
+				<input type="number" class="num-short-2" name="system.difficulty" value="{{system.difficulty}}">
 			</div>
-			<div class="resource flexrow green-field">
-				<span class="flex-group-left">
-					<label>{{localize "AC2D20.TEMPLATES.Difficulty"}}</label>
-					<input type="number" class="num-short-2" name="system.difficulty" value="{{system.difficulty}}">
-				</span>
-				<span class="flex flex-group-left" style="gap:5px">
-					<label>{{localize "AC2D20.TEMPLATES.Duration"}}</label>
-					<input type="text" name="system.duration" value="{{system.duration}}">
-				</span>
+			<div class="resource-row flexrow resource">
+				<label class="resource-label">{{localize "AC2D20.TEMPLATES.Duration"}}</label>
+				<input type="text" name="system.duration" value="{{system.duration}}">
 			</div>
-			<div class="resource flexrow green-field">
-				<span class="flex flex-group-left" style="gap:5px">
-					<label>{{localize "AC2D20.TEMPLATES.Cost"}}</label>
-					<input type="number" class="num-short-2" name="system.cost" value="{{system.cost}}">
-				</span>
+			<div class="resource-row flexrow resource">
+				<label class="resource-label">{{localize "AC2D20.TEMPLATES.Cost"}}</label>
+				<input type="number" class="num-short-2" name="system.costEx.value" value="{{system.costEx.value}}">
+			</div>
+				<div>
+					<div class="section-title">
+						<h3>{{localize "AC2D20.TEMPLATES.DAMAGE_EFFECTS"}}</h3>
+						<span class="right-slope olive"></span>
+					</div>
+					<div class="items-list" style="border: 1px solid #759549;">
+
+						{{#each damageEffects}}
+							<div
+								{{#if this.active}}
+									class="flexrow toggle-label active"
+								{{else}}
+									class="flexrow toggle-label"
+								{{/if}}
+							>
+								<label
+									data-tooltip="{{fromConfig "DAMAGE_EFFECT_TOOLTIPS" this.key}}"
+									data-tooltip-direction="LEFT"
+								>
+									<input
+										name="system.costEx.effect.{{this.key}}.value"
+										type="checkbox"
+										{{#if this.active}}
+											checked
+										{{/if}}
+									>
+									{{this.label}}
+								</label>
+								{{#if this.hasRank}}
+									<input
+										class="num-short-2"
+										name="system.costEx.effect.{{this.key}}.rank"
+										style="height: 1.1rem;"
+										type="number"
+										value="{{this.rank}}"
+									>
+								{{/if}}
+							</div>
+						{{/each}}
+					</div>
+				</div>
+			{{!-- <div class="resource flexrow green-field">
 				<span class="flex flex-group-left" style="gap:5px">
 					<label>{{localize "AC2D20.TEMPLATES.CostEffects"}}</label>
-					<input type="text" name="system.costEffects" value="{{system.costEffects}}">
+					<input type="text" name="system.costEx.effects" value="{{system.costEffects}}">
 				</span>
-			</div>
+			</div> --}}
 
 			<hr>
 
