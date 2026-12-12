@@ -145,6 +145,8 @@ AC2D20.SKILL.STEALTH: Krycie się
 AC2D20.SKILL.SURVIVAL: Przetrwanie
 AC2D20.SKILL.TACTICS: Taktyka
 AC2D20.SKILL.VEHICLES: Pojazdy
+AC2D20.SPELL_TYPES.battlefield: Battlefield
+AC2D20.SPELL_TYPES.ritualistic: Ritualistic
 AC2D20.SPELL.SpellTypes.ins: Tradycyjne
 AC2D20.SPELL.SpellTypes.rea: Badaczy
 AC2D20.SPELL.SpellTypes.wil: Amatorskie
@@ -276,6 +278,7 @@ AC2D20.TEMPLATES.SpecialRules: Zasady Specjalne
 AC2D20.TEMPLATES.speed: Prędkość
 AC2D20.TEMPLATES.Spells_Rituals: Zaklęcia i rytuały
 AC2D20.TEMPLATES.Spells: Zaklęcia
+AC2D20.TEMPLATES.SpellType: Spell Type
 AC2D20.TEMPLATES.Status: Status
 AC2D20.TEMPLATES.Successes: Sukces
 AC2D20.TEMPLATES.Talents: Talenty
@@ -305,7 +308,7 @@ AC2D20.Tooltips.DamageEffect.area: Za każdy uzyskany Efekt atak lub zagrożenie
 AC2D20.Tooltips.DamageEffect.backlash_x: Każdy Efekt zadaje X punktów stresu atakującemu. Mistrz gry decyduje o tym, czy są to obrażenia fizyczne, czy psychiczne.
 AC2D20.Tooltips.DamageEffect.drain: Cel ataku otrzymuje 1 punkt Zmęczenia za każdy uzyskany Efekt.
 AC2D20.Tooltips.DamageEffect.intense: Jeśli atak spowoduje uraz i w rzucie na obrażenia uzyskano przynajmniej jeden Efekt atak ten wywołuje jeszcze jeden dodatkowy uraz.
-AC2D20.Tooltips.DamageEffect.persistent_x: Atak lub zagrożenie powoduje długotrwałe skutki. Jeśli podczas rzutu wypadnie co najmniej jeden Efekt, cel otrzymuje na początku swojej tury X@s punktów stresu przez liczbę rund równą liczbie uzyskanych Efektów.
+AC2D20.Tooltips.DamageEffect.persistent_x: The attack or hazard has a lingering effect. If one or more effects are rolled, the target suffers X@s stress at the start of the affected character’s turn, for rounds equal to the number of effects rolled.
 AC2D20.Tooltips.DamageEffect.piercing_x: Za każdy uzyskany Efekt atak ignoruje punktów ochrony lub oporu.
 AC2D20.Tooltips.DamageEffect.snare: Atak lub zagrożenie mają szansę spętać lub w inny sposób ograniczyć ruchliwość celu. Ofiara nie może podejmować żadnych działań powiązanych z rodzajem ataku lub zagrożenia (akcji fizycznych w przypadku ataków fizycznych i tak dalej) poza próbami uwolnienia się. Wymaga to testu umiejętności o trudności równej liczbie uzyskanych Efektów.
 AC2D20.Tooltips.DamageEffect.stun: Cel ataku lub zagrożenia staje się chwilowo niezdolny do działania. Jeśli liczba uzyskanych Efektów jest równa jego Odporności lub od niej wyższa, nie może on wykonywać w swojej następnej turze żadnych akcji.
