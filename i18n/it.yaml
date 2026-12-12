@@ -145,6 +145,8 @@ AC2D20.SKILL.STEALTH: Furtività
 AC2D20.SKILL.SURVIVAL: Sopravvivenza
 AC2D20.SKILL.TACTICS: Tattica
 AC2D20.SKILL.VEHICLES: Veicoli
+AC2D20.SPELL_TYPES.battlefield: Battlefield
+AC2D20.SPELL_TYPES.ritualistic: Ritualistic
 AC2D20.SPELL.SpellTypes.ins: Tradizionalista
 AC2D20.SPELL.SpellTypes.rea: Ricercatore
 AC2D20.SPELL.SpellTypes.wil: Dilettante
@@ -276,6 +278,7 @@ AC2D20.TEMPLATES.SpecialRules: Regole speciali
 AC2D20.TEMPLATES.speed: Velocità
 AC2D20.TEMPLATES.Spells_Rituals: Incantesimi e Rituali
 AC2D20.TEMPLATES.Spells: Incantesimi
+AC2D20.TEMPLATES.SpellType: Spell Type
 AC2D20.TEMPLATES.Status: Stato
 AC2D20.TEMPLATES.Successes: Successi
 AC2D20.TEMPLATES.Talents: Talenti
@@ -305,7 +308,7 @@ AC2D20.Tooltips.DamageEffect.area: L'attacco o il pericolo colpisce un ulteriore
 AC2D20.Tooltips.DamageEffect.backlash_x: Ogni effetto infligge stress X all'aggressore. Le lesioni possono essere fisiche o mentali, a discrezione del GM.
 AC2D20.Tooltips.DamageEffect.drain: L'attaccante subisce 1 Affaticamento per ogni effetto ottenuto.
 AC2D20.Tooltips.DamageEffect.intense: Se l'attacco infligge un Trauma e si ottiene un Effetto, l'attacco infligge un ulteriore Trauma.
-AC2D20.Tooltips.DamageEffect.persistent_x: L'attacco o il pericolo ha un effetto persistente. Se si ottengono uno o più Effetti, il bersaglio subisce stress X all'inizio del suo turno, per un numero di turni pari agli Effetti ottenuti.
+AC2D20.Tooltips.DamageEffect.persistent_x: The attack or hazard has a lingering effect. If one or more effects are rolled, the target suffers X@s stress at the start of the affected character’s turn, for rounds equal to the number of effects rolled.
 AC2D20.Tooltips.DamageEffect.piercing_x: L'attacco ignora X resistenza per ogni Effetto ottenuto.
 AC2D20.Tooltips.DamageEffect.snare: L'attacco o il pericolo possono intralciare e immobilizzare il bersaglio. Il bersaglio non può fare altro che provare a liberarsi. Richiede un test di abilità con una difficoltà pari al numero di Effetti ottenuti per liberarsi.
 AC2D20.Tooltips.DamageEffect.stun: L'attacco o il pericolo lascia il bersaglio momentaneamente incapace di agire. Se il numero di Effetti ottenuti equivalgono o superano la capacità di Determinazione del bersaglio, il bersaglio non può intraprendere alcuna azione nel prossimo turno.
