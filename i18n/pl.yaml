@@ -145,6 +145,8 @@ AC2D20.SKILL.STEALTH: Krycie się
 AC2D20.SKILL.SURVIVAL: Przetrwanie
 AC2D20.SKILL.TACTICS: Taktyka
 AC2D20.SKILL.VEHICLES: Pojazdy
+AC2D20.SPELL_TYPES.battlefield: Battlefield
+AC2D20.SPELL_TYPES.ritualistic: Ritualistic
 AC2D20.SPELL.SpellTypes.ins: Tradycyjne
 AC2D20.SPELL.SpellTypes.rea: Badaczy
 AC2D20.SPELL.SpellTypes.wil: Amatorskie
@@ -276,6 +278,7 @@ AC2D20.TEMPLATES.SpecialRules: Zasady Specjalne
 AC2D20.TEMPLATES.speed: Prędkość
 AC2D20.TEMPLATES.Spells_Rituals: Zaklęcia i rytuały
 AC2D20.TEMPLATES.Spells: Zaklęcia
+AC2D20.TEMPLATES.SpellType: Spell Type
 AC2D20.TEMPLATES.Status: Status
 AC2D20.TEMPLATES.Successes: Sukces
 AC2D20.TEMPLATES.Talents: Talenty

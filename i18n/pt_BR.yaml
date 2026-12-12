@@ -145,6 +145,8 @@ AC2D20.SKILL.STEALTH: Furtividade
 AC2D20.SKILL.SURVIVAL: Sobrevivência
 AC2D20.SKILL.TACTICS: Táticas
 AC2D20.SKILL.VEHICLES: Veículos
+AC2D20.SPELL_TYPES.battlefield: Battlefield
+AC2D20.SPELL_TYPES.ritualistic: Ritualistic
 AC2D20.SPELL.SpellTypes.ins: Tradicional
 AC2D20.SPELL.SpellTypes.rea: Pesquisador
 AC2D20.SPELL.SpellTypes.wil: Amador
@@ -276,6 +278,7 @@ AC2D20.TEMPLATES.SpecialRules: Regras Especiais
 AC2D20.TEMPLATES.speed: Velocidade
 AC2D20.TEMPLATES.Spells_Rituals: Feitiços e rituais
 AC2D20.TEMPLATES.Spells: Feitiços
+AC2D20.TEMPLATES.SpellType: Spell Type
 AC2D20.TEMPLATES.Status: Status
 AC2D20.TEMPLATES.Successes: Sucessos
 AC2D20.TEMPLATES.Talents: Talentos
@@ -305,7 +308,7 @@ AC2D20.Tooltips.DamageEffect.area: O ataque ou perigo atinge um alvo adicional d
 AC2D20.Tooltips.DamageEffect.backlash_x: Cada efeito causa X de dano ao atacante. Esse estresse pode ser físico ou mental, ao critério do mestre.
 AC2D20.Tooltips.DamageEffect.drain: O alvo sofre 1 de Fadiga para cada efeito obtido.
 AC2D20.Tooltips.DamageEffect.intense: Se o ataque causar um ferimento e obtiver um efeito, o ataque causa um ferimento adicional.
-AC2D20.Tooltips.DamageEffect.persistent_x: O ataque ou perigo tem um efeito prolongado. Se um ou mais efeitos forem obtidos, o alvo sofre X@x de estresse (do mesmo tipo que o ataque ou perigo inicial) no início do turno dele, por uma quantidade de rodadas igual à quantidade de efeitos obtida.
+AC2D20.Tooltips.DamageEffect.persistent_x: O ataque ou perigo tem um efeito prolongado. Se um ou mais efeitos forem obtidos, o alvo sofre X@s de estresse (do mesmo tipo que o ataque ou perigo inicial) no início do turno dele, por uma quantidade de rodadas igual à quantidade de efeitos obtida.
 AC2D20.Tooltips.DamageEffect.piercing_x: O ataque ignora X de resistência para cada efeito obtido.
 AC2D20.Tooltips.DamageEffect.snare: O ataque ou perigo podem emaranhar e prender o alvo. O alvo não pode fazer nenhuma ação além de tentar se libertar. Libertar-se exige um teste de perícia com dificuldade igual à quantidade de efeitos obtidos.
 AC2D20.Tooltips.DamageEffect.stun: O ataque ou perigo deixa o alvo momentaneamente incapaz de agir. Se a quantidade de efeitos obtidos igualar ou exceder a perícia Resiliência do alvo, ele não poderá fazer ações no turno seguinte dele.
