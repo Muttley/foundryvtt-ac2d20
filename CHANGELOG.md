@@ -1,3 +1,18 @@
+## v11.9.0
+
+### Enhancement
+- [#207] Show NPC weapon ranges on the sheet
+
+### Bugfix
+- [#206] Combat Tracker can't remove combatants or mark them as defeated
+- [#208] Minor bug with deleting foci from skills
+- [#209] Persistent X effect tooltip has wrong symbol
+
+### Chores
+- [#201] Merge new translations from Crowdin
+
+---
+
 ## v11.8.2
 
 ### Bugfix
