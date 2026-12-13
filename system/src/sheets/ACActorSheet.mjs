@@ -38,23 +38,12 @@ export default class ACActorSheet
 	/* -------------------------------------------- */
 
 	/** @override */
-	async getData() {
-
-		// const context = super.getData();
-
-		// const actorData = context.actor.data;
-
-		const source = this.actor.toObject();
-		const actorData = this.actor.toObject(false);
-
-		// Sort all items alphabetically for display on the character sheet
-		actorData.items.sort((a, b) => a.name.localeCompare(b.name));
+	async getData(options) {
 
 		const context = {
-			actor: actorData,
-			source: source.system,
-			system: actorData.system,
-			items: actorData.items,
+			actor: this.actor,
+			system: this.actor.system,
+			items: this.actor.items,
 			effects: prepareActiveEffectCategories(this.actor.effects),
 			owner: this.actor.isOwner,
 			limited: this.actor.limited,
@@ -78,12 +67,12 @@ export default class ACActorSheet
 		this._prepareItems(context);
 
 		// Prepare character data and items.
-		if (actorData.type === "character") {
+		if (this.actor.type === "character") {
 			this._prepareCharacterData(context);
 		}
 
 		// Prepare Creature data and items.
-		if (actorData.type === "vehicle") {
+		if (this.actor.type === "vehicle") {
 			context.vehicleQualities = this._getVehicleQualities();
 		}
 
@@ -108,6 +97,7 @@ export default class ACActorSheet
 		return context;
 	}
 
+
 	_getVehicleQualities() {
 		const vehicleQualities = [];
 		for (const key in CONFIG.AC2D20.VEHICLE_QUALITIES) {
@@ -124,6 +114,7 @@ export default class ACActorSheet
 			(a, b) => a.label.localeCompare(b.label)
 		);
 	}
+
 
 	async _onDropItem(event, data) {
 		if ( !this.actor.isOwner ) return false;
@@ -184,7 +175,10 @@ export default class ACActorSheet
 		let physicalItems = context.items.filter(i => i.system.hasOwnProperty("weight"));
 
 		let encumberingItems = physicalItems.filter(i => {
-			if (i.type !== "armor") {
+			if (i.system.stashed) {
+				return false;
+			}
+			else if (i.type !== "armor") {
 				return true;
 			}
 			else if (!i.system.equipped || (i.system.equipped && i.system.qualities.heavy.value)) {
@@ -215,6 +209,7 @@ export default class ACActorSheet
 		context.isEncumbered = isEncumbered;
 	}
 
+
 	/**
      * Organize and classify Items for Character sheets.
      *
@@ -223,23 +218,24 @@ export default class ACActorSheet
      * @return {undefined}
      */
 	_prepareItems(context) {
-		// Initialize containers.
-
-		const skills = [];
-		const talents = [];
-		const spells = [];
-		const weapons = [];
-		const escalationWeapons = [];
 		const armor = [];
-		const skillkits = [];
 		const equipment = [];
+		const escalationWeapons = [];
+		const skillkits = [];
+		const skills = [];
 		const specialRules = [];
+		const spells = [];
+		const stashed = [];
+		const talents = [];
+		const weapons = [];
 
-		// Iterate through items, allocating to containers
 		for (let i of context.items) {
 			i.img = i.img || DEFAULT_TOKEN;
-			// Append to gear.
-			if (i.type === "skill") {
+
+			if (i.system.stashed) {
+				stashed.push(i);
+			}
+			else if (i.type === "skill") {
 				i.localizedName = ac2d20.utils.getLocalizedSkillName(i.name);
 				skills.push(i);
 			}
@@ -279,6 +275,7 @@ export default class ACActorSheet
 		context.skillkits = skillkits;
 		context.specialRules = specialRules;
 		context.spells = spells;
+		context.stashed = stashed;
 		context.talents = talents;
 		context.weapons = weapons;
 	}
@@ -625,16 +622,16 @@ export default class ACActorSheet
 		const truthsMenu = [
 			{
 				icon: '<i class="fas fa-edit"></i>',
-				name: "",
-				callback: t => {
-					this._onTruthEdit(t.dataset);
+				label: "",
+				onClick: (event, target) => {
+					this._onTruthEdit(target.dataset);
 				},
 			},
 			{
 				icon: '<i class="fas fa-trash"></i>',
-				name: "",
-				callback: t => {
-					this._onTruthDelete(t.dataset);
+				label: "",
+				onClick: (event, target) => {
+					this._onTruthDelete(target.dataset);
 				},
 			},
 		];
@@ -645,23 +642,34 @@ export default class ACActorSheet
 		const editableItemsMenu = [
 			{
 				icon: '<i class="fas fa-comment"></i>',
-				name: "",
-				callback: t => {
-					this._onPostItem(t.dataset.itemId);
+				label: "",
+				onClick: (event, target) => {
+					this._onPostItem(target.dataset.itemId);
 				},
 			},
 			{
 				icon: '<i class="fas fa-edit"></i>',
-				name: "",
-				callback: t => {
-					this._editOwnedItemById(t.dataset.itemId);
+				label: "",
+				onClick: (event, target) => {
+					this._editOwnedItemById(target.dataset.itemId);
+				},
+			},
+			{
+				icon: '<i class="fas fa-briefcase"></i>',
+				label: "",
+				onClick: (event, target) => {
+					this._toggleStashed(target.dataset.itemId);
+				},
+				visible: target => {
+					const item = this.actor.items.get(target.dataset.itemId);
+					return item.system.stashed !== null;
 				},
 			},
 			{
 				icon: '<i class="fas fa-trash"></i>',
-				name: "",
-				callback: t => {
-					this._deleteOwnedItemById(t.dataset.itemId);
+				label: "",
+				onClick: (event, target) => {
+					this._deleteOwnedItemById(target.dataset.itemId);
 				},
 			},
 		];
@@ -829,13 +837,9 @@ export default class ACActorSheet
 
 
 	// Toggle Stashed Item
-	_toggleStashed(id, item) {
-		return {
-			_id: id,
-			data: {
-				stashed: !item.system.stashed,
-			},
-		};
+	_toggleStashed(itemId) {
+		const item = this.actor.items.get(itemId);
+		item.update({"system.stashed": !item.system.stashed});
 	}
 
 	// Toggle Favorite

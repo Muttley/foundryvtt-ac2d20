@@ -49,6 +49,15 @@
 					{{> actor/parts/actor-equipment }}
 				</div>
 			</div>
+			{{#ifCond stashed.length ">" 0}}
+				&nbsp;
+				<div class="flexrow">
+					<div style="margin-right: 15px;">
+						{{> actor/parts/actor-stashed }}
+					</div>
+					<div></div>
+				</div>
+			{{/ifCond}}
 		</div>
 
 		{{!-- Biography Tab --}}

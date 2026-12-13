@@ -41,6 +41,8 @@ export default class ACActor extends Actor {
 			carryCapacity = 9;
 		}
 
+		carryCapacity += this.system.carryCapacity.mod ?? 0;
+
 		this.system.carryCapacity.value = carryCapacity;
 	}
 
@@ -196,6 +198,7 @@ export default class ACActor extends Actor {
 		if (this.type !== "character") return;
 
 		this._calculateAttributeBonuses();
+		this._calculateCarryCapacity();
 		this._calculateCharacterInjuryValues();
 		this._calculateMaxStress();
 	}
@@ -218,20 +221,6 @@ export default class ACActor extends Actor {
 		this._getCharacterRollData(data);
 		this._getNpcRollData(data);
 		return data;
-	}
-
-
-	/** @override */
-	prepareBaseData() {
-		// Data modifications in this step occur before processing embedded
-		// documents or derived data.
-		this._calculateCarryCapacity();
-	}
-
-
-	/** @override */
-	prepareData() {
-		super.prepareData();
 	}
 
 

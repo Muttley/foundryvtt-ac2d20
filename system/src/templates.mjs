@@ -14,6 +14,7 @@ export const preloadHandlebarsTemplates = async function() {
 		"systems/ac2d20/templates/actor/parts/actor-header.hbs",
 		"systems/ac2d20/templates/actor/parts/actor-skillkit.hbs",
 		"systems/ac2d20/templates/actor/parts/actor-spells.hbs",
+		"systems/ac2d20/templates/actor/parts/actor-stashed.hbs",
 		"systems/ac2d20/templates/actor/parts/actor-talents.hbs",
 		"systems/ac2d20/templates/actor/parts/actor-weapons.hbs",
 		"systems/ac2d20/templates/actor/parts/npc-abilities.hbs",
