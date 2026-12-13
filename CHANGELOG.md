@@ -1,6 +1,8 @@
 ## v11.9.0
 
 ### Enhancement
+- [#142] Allow items to be Stashed and not count towards encumbrance
+- [#203] Add Active Effect support for modifying Carry Capacity (this can now been done using the `system.carryCapacity.mod` key)
 - [#207] Show NPC weapon ranges on the sheet
 
 ### Bugfix
@@ -11,6 +13,8 @@
 ### Chores
 - [#201] Merge new translations from Crowdin
 - [#210] Merge new translations from Crowdin
+- [#211] ContextMenuEntry#name is deprecated. Use ContextMenuEntry#label instead (*FoundryVTT v14 Compatibility*)
+- [#212] ContextMenuEntry#callback is deprecated. Use ContextMenuEntry#onClick instead (*FoundryVTT v14 Compatibility*)
 
 ---
 
