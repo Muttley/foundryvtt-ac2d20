@@ -7,6 +7,7 @@
 
 ### Bugfix
 - [#148] GM only rolls are still visible by the player rolling
+- [#200] Spell export to Chat : use of english attribute, not localisation
 - [#204] Manually rolled Stress Dice output display issue
 - [#206] Combat Tracker can't remove combatants or mark them as defeated
 - [#208] Minor bug with deleting foci from skills
