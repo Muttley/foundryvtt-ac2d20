@@ -6,6 +6,7 @@
 - [#207] Show NPC weapon ranges on the sheet
 
 ### Bugfix
+- [#204] Manually rolled Stress Dice output display issue
 - [#206] Combat Tracker can't remove combatants or mark them as defeated
 - [#208] Minor bug with deleting foci from skills
 - [#209] Persistent X effect tooltip has wrong symbol

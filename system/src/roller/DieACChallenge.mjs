@@ -9,12 +9,12 @@ export default class DieACChallenge extends foundry.dice.terms.Die {
 	/** @override */
 	getResultLabel(result) {
 		return {
-			1: '<img src="systems/ac2d20/assets/dice/d1.webp" />',
-			2: '<img src="systems/ac2d20/assets/dice/d2.webp" />',
-			3: '<img src="systems/ac2d20/assets/dice/d3.webp" />',
-			4: '<img src="systems/ac2d20/assets/dice/d4.webp" />',
-			5: '<img src="systems/ac2d20/assets/dice/d5.webp" />',
-			6: '<img src="systems/ac2d20/assets/dice/d6.webp" />',
+			1: '<img width="32" height="auto" style="border-radius: 6px; margin: 2px;" src="systems/ac2d20/assets/dice/d1.webp" />',
+			2: '<img width="32" height="auto" style="border-radius: 6px; margin: 2px;" src="systems/ac2d20/assets/dice/d2.webp" />',
+			3: '<img width="32" height="auto" style="border-radius: 6px; margin: 2px;" src="systems/ac2d20/assets/dice/d3.webp" />',
+			4: '<img width="32" height="auto" style="border-radius: 6px; margin: 2px;" src="systems/ac2d20/assets/dice/d4.webp" />',
+			5: '<img width="32" height="auto" style="border-radius: 6px; margin: 2px;" src="systems/ac2d20/assets/dice/d5.webp" />',
+			6: '<img width="32" height="auto" style="border-radius: 6px; margin: 2px;" src="systems/ac2d20/assets/dice/d6.webp" />',
 		}[result.result];
 	}
 
@@ -23,8 +23,8 @@ export default class DieACChallenge extends foundry.dice.terms.Die {
 		2: 2,
 		3: 0,
 		4: 0,
-		5: "<img width='24' height='24' style='border: none' src='systems/ac2d20/assets/dice/d5.webp'/>",
-		6: "<img width='24' height='24' style='border: none' src='systems/ac2d20/assets/dice/d6.webp'/>",
+		5: 1,
+		6: 1,
 	};
 
 	get total() {
@@ -50,10 +50,7 @@ export default class DieACChallenge extends foundry.dice.terms.Die {
 	}
 
 	static getValue(dieSide) {
-		// 1 if Effect, otherwise take the value
-		return typeof DieACChallenge.values[dieSide] === "string"
-			? 1
-			: DieACChallenge.values[dieSide];
+		return DieACChallenge.values[dieSide];
 	}
 
 }
