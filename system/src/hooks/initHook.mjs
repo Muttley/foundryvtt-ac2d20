@@ -14,6 +14,7 @@ import Dialog2d20 from "../roller/Dialog2d20.mjs";
 import DialogD6 from "../roller/DialogD6.mjs";
 import DieACChallenge from "../roller/DieACChallenge.mjs";
 import Roller2D20 from "../roller/Roller2D20.mjs";
+import ACChat from "../system/ACChat.mjs";
 
 import ACUtils from "../utils/ACUtils.mjs";
 import Logger from "../utils/Logger.mjs";
@@ -33,6 +34,7 @@ export async function initHook() {
 	// accessible in global contexts.
 	globalThis.ac2d20 = game.ac2d20 = {
 		apps,
+		chat: ACChat,
 		dialogs,
 		Dialog2d20,
 		DialogD6,

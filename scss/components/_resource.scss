@@ -65,8 +65,26 @@ input[type="number"] {
 	}
 }
 
+.resource-row {
+	padding: 2px;
+	padding-left: 4px;
+	padding-right: 4px;
+	margin-bottom: 2px;
+	margin-top: 2px;
+	align-items: center;
+
+	&:nth-child(odd) {
+		background-color: colors.$c-green-faint;
+	}
+
+	&:nth-child(even) {
+		background-color: colors.$c-green-fainter;
+	}
+}
+
 .resource-label {
 	text-transform: capitalize;
+	font-weight: bold;
 }
 
 select {

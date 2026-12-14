@@ -145,6 +145,8 @@ AC2D20.SKILL.STEALTH: Sigil
 AC2D20.SKILL.SURVIVAL: Supervivència
 AC2D20.SKILL.TACTICS: Tàctiques
 AC2D20.SKILL.VEHICLES: Vehicles
+AC2D20.SPELL_TYPES.battlefield: Battlefield
+AC2D20.SPELL_TYPES.ritualistic: Ritualistic
 AC2D20.SPELL.SpellTypes.ins: Practicant
 AC2D20.SPELL.SpellTypes.rea: Estudiós
 AC2D20.SPELL.SpellTypes.wil: Aficionat
@@ -276,6 +278,8 @@ AC2D20.TEMPLATES.SpecialRules: Regles especials
 AC2D20.TEMPLATES.speed: Velocitat
 AC2D20.TEMPLATES.Spells_Rituals: Encanteris y rituals
 AC2D20.TEMPLATES.Spells: Encanteris
+AC2D20.TEMPLATES.SpellType: Spell Type
+AC2D20.TEMPLATES.Stashed: Stashed
 AC2D20.TEMPLATES.Status: Estat
 AC2D20.TEMPLATES.Successes: Èxits
 AC2D20.TEMPLATES.Talents: Talents
@@ -305,7 +309,7 @@ AC2D20.Tooltips.DamageEffect.area: L'atac afecta un objectiu addicional dins de 
 AC2D20.Tooltips.DamageEffect.backlash_x: Cada efecte infligeix X estrès a l'atacant. Les ferides poden ser físiques o mentals, a discreció del Mestre del Joc.
 AC2D20.Tooltips.DamageEffect.drain: L'atacant pateix 1 Fatiga per cada efecte tirat.
 AC2D20.Tooltips.DamageEffect.intense: Si l'atac infligeix una ferida, i es tira un efecte, l'atac infligeix una ferida addicional.
-AC2D20.Tooltips.DamageEffect.persistent_x: L'atac o peril·la té un efecte persistent. Si es tiren un o més efectes, l'objectiu pateix X@x estrès al començament del torn del personatge afectat, durant rondes iguals al nombre d'efectes tirats.
+AC2D20.Tooltips.DamageEffect.persistent_x: L'atac o peril·la té un efecte persistent. Si es tiren un o més efectes, l'objectiu pateix X@s estrès al començament del torn del personatge afectat, durant rondes iguals al nombre d'efectes tirats.
 AC2D20.Tooltips.DamageEffect.piercing_x: L'atac ignora la resistència X per cada efecte tirat.
 AC2D20.Tooltips.DamageEffect.snare: L'atac o peril·la pot enredar i lligar l'objectiu. L'objectiu no pot realitzar cap acció més enllà de tractar d'alliberar-se. Requereix una prova de competència amb una dificultat igual al nombre d'efectes tirats per alliberar-se.
 AC2D20.Tooltips.DamageEffect.stun: L'atac o peril·la deixa l'objectiu momentàniament incapaç de actuar. Si es tiren un nombre d'efectes igual o superior a la capacitat de Resistència de l'objectiu, aquest no pot realitzar cap acció al seu proper torn.

@@ -6,3 +6,4 @@ export {default as Update_240529_1} from "./Update_240529_1.mjs";
 export {default as Update_240530_1} from "./Update_240530_1.mjs";
 export {default as Update_240531_1} from "./Update_240531_1.mjs";
 export {default as Update_240531_2} from "./Update_240531_2.mjs";
+export {default as Update_250915_1} from "./Update_250915_1.mjs";

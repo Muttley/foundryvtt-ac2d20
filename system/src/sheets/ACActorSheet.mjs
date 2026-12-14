@@ -38,23 +38,12 @@ export default class ACActorSheet
 	/* -------------------------------------------- */
 
 	/** @override */
-	async getData() {
-
-		// const context = super.getData();
-
-		// const actorData = context.actor.data;
-
-		const source = this.actor.toObject();
-		const actorData = this.actor.toObject(false);
-
-		// Sort all items alphabetically for display on the character sheet
-		actorData.items.sort((a, b) => a.name.localeCompare(b.name));
+	async getData(options) {
 
 		const context = {
-			actor: actorData,
-			source: source.system,
-			system: actorData.system,
-			items: actorData.items,
+			actor: this.actor,
+			system: this.actor.system,
+			items: this.actor.items,
 			effects: prepareActiveEffectCategories(this.actor.effects),
 			owner: this.actor.isOwner,
 			limited: this.actor.limited,
@@ -78,12 +67,12 @@ export default class ACActorSheet
 		this._prepareItems(context);
 
 		// Prepare character data and items.
-		if (actorData.type === "character") {
+		if (this.actor.type === "character") {
 			this._prepareCharacterData(context);
 		}
 
 		// Prepare Creature data and items.
-		if (actorData.type === "vehicle") {
+		if (this.actor.type === "vehicle") {
 			context.vehicleQualities = this._getVehicleQualities();
 		}
 
@@ -108,6 +97,7 @@ export default class ACActorSheet
 		return context;
 	}
 
+
 	_getVehicleQualities() {
 		const vehicleQualities = [];
 		for (const key in CONFIG.AC2D20.VEHICLE_QUALITIES) {
@@ -124,6 +114,7 @@ export default class ACActorSheet
 			(a, b) => a.label.localeCompare(b.label)
 		);
 	}
+
 
 	async _onDropItem(event, data) {
 		if ( !this.actor.isOwner ) return false;
@@ -184,7 +175,10 @@ export default class ACActorSheet
 		let physicalItems = context.items.filter(i => i.system.hasOwnProperty("weight"));
 
 		let encumberingItems = physicalItems.filter(i => {
-			if (i.type !== "armor") {
+			if (i.system.stashed) {
+				return false;
+			}
+			else if (i.type !== "armor") {
 				return true;
 			}
 			else if (!i.system.equipped || (i.system.equipped && i.system.qualities.heavy.value)) {
@@ -215,6 +209,7 @@ export default class ACActorSheet
 		context.isEncumbered = isEncumbered;
 	}
 
+
 	/**
      * Organize and classify Items for Character sheets.
      *
@@ -223,23 +218,24 @@ export default class ACActorSheet
      * @return {undefined}
      */
 	_prepareItems(context) {
-		// Initialize containers.
-
-		const skills = [];
-		const talents = [];
-		const spells = [];
-		const weapons = [];
-		const escalationWeapons = [];
 		const armor = [];
-		const skillkits = [];
 		const equipment = [];
+		const escalationWeapons = [];
+		const skillkits = [];
+		const skills = [];
 		const specialRules = [];
+		const spells = [];
+		const stashed = [];
+		const talents = [];
+		const weapons = [];
 
-		// Iterate through items, allocating to containers
 		for (let i of context.items) {
 			i.img = i.img || DEFAULT_TOKEN;
-			// Append to gear.
-			if (i.type === "skill") {
+
+			if (i.system.stashed) {
+				stashed.push(i);
+			}
+			else if (i.type === "skill") {
 				i.localizedName = ac2d20.utils.getLocalizedSkillName(i.name);
 				skills.push(i);
 			}
@@ -279,6 +275,7 @@ export default class ACActorSheet
 		context.skillkits = skillkits;
 		context.specialRules = specialRules;
 		context.spells = spells;
+		context.stashed = stashed;
 		context.talents = talents;
 		context.weapons = weapons;
 	}
@@ -318,7 +315,7 @@ export default class ACActorSheet
 			const complication = 20 - this.actor.system.injuries.value;
 
 			const attrName = game.i18n.localize(`AC2D20.Ability.${attr}`);
-			game.ac2d20.Dialog2d20.createDialog({ rollName: `Roll ${attrName}`, diceNum: 2, attribute: attribute.value, skill: 0, focus: false, complication: complication });
+			ac2d20.Dialog2d20.createDialog({ rollName: `Roll ${attrName}`, diceNum: 2, attribute: attribute.value, skill: 0, focus: false, complication: complication });
 		});
 
 		// * SKILLS LISTENERS [clic, right-click, value change, focus ]
@@ -403,12 +400,19 @@ export default class ACActorSheet
 				if (value.title === focusName && value.isfocus) isFocus = true;
 			}
 
-			let prefAttribute = "ins";
-			if (this.actor.system.spellcastingType === "researcher") {
-				prefAttribute = "rea";
-			}
-			else if (this.actor.system.spellcastingType === "dabbler") {
-				prefAttribute = "wil";
+			let prefAttribute;
+			switch (this.actor.system.spellcastingType) {
+				case "dabbler":
+					prefAttribute = "wil";
+					break;
+				case "researcher":
+					prefAttribute = "rea";
+					break;
+				case "traditional":
+					prefAttribute = "ins";
+					break;
+				default:
+					break;
 			}
 
 			ac2d20.Dialog2d20.createDialog({
@@ -433,7 +437,7 @@ export default class ACActorSheet
 			const item = this.actor.items.get(li.data("itemId"));
 			const cost = parseInt(item.system.cost);
 
-			game.ac2d20.DialogD6.createDialog({
+			ac2d20.DialogD6.createDialog({
 				ac2d20Roll: null,
 				actorId: this.actor._id,
 				diceNum: cost,
@@ -486,7 +490,7 @@ export default class ACActorSheet
 			// weaponType is actualy attribute abrevation
 			const prefAttribute = item.system.weaponType;
 
-			game.ac2d20.Dialog2d20.createDialog({
+			ac2d20.Dialog2d20.createDialog({
 				actor: this.actor.system,
 				actorId: this.actor._id,
 				attribute,
@@ -506,12 +510,21 @@ export default class ACActorSheet
 			const li = $(event.currentTarget).parents(".item");
 			const item = this.actor.items.get(li.data("itemId"));
 			const itemId = li.data("itemId");
+
 			let stressBonus = 0;
-			if (item.system.weaponType === "agi") stressBonus = item.actor.system.attributes.bra.bonus;
-			else if (item.system.weaponType === "coo") stressBonus = item.actor.system.attributes.ins.bonus;
-			else if (item.system.weaponType === "wil") stressBonus = item.actor.system.attributes.wil.bonus;
+
+			if (item.system.weaponType === "agi") {
+				stressBonus = item.actor.system.attributes.bra.bonus;
+			}
+			else if (item.system.weaponType === "coo") {
+				stressBonus = item.actor.system.attributes.ins.bonus;
+			}
+			else if (item.system.weaponType === "wil") {
+				stressBonus = item.actor.system.attributes.wil.bonus;
+			}
+
 			let stress = parseInt(item.system.stress) + parseInt(stressBonus);
-			game.ac2d20.DialogD6.createDialog({
+			ac2d20.DialogD6.createDialog({
 				rollName: item.name,
 				diceNum: stress,
 				ac2d20Roll: null,
@@ -550,7 +563,7 @@ export default class ACActorSheet
 		html.find(".roll-impact.clickable").click(event => {
 			event.preventDefault();
 			const impact = this.actor.system.impact;
-			game.ac2d20.DialogD6.createDialog({ rollName: `${this.actor.name} Impact`, diceNum: impact, ac2d20Roll: null });
+			ac2d20.DialogD6.createDialog({ rollName: `${this.actor.name} Impact`, diceNum: impact, ac2d20Roll: null });
 		});
 
 		// * CLICK TO EXPAND
@@ -559,37 +572,16 @@ export default class ACActorSheet
 		// * Add Inventory Item
 		html.find(".item-create").click(this._onItemCreate.bind(this));
 
-
 		// TRUTHS
 		html.find(".truth-create").click(this._onTruthCreate.bind(this));
 
-		// * Delete Inventory Item
-		html.find(".item-delete").click(async ev => {
-			const li = $(ev.currentTarget).parents(".item");
-			const item = this.actor.items.get(li.data("itemId"));
-			await item.delete();
-			li.slideUp(200, () => this.render(false));
-		});
-
-		// * Toggle Stash Inventory Item
-		html.find(".item-stash").click(async ev => {
-			const li = $(ev.currentTarget).parents(".item");
-			const item = this.actor.items.get(li.data("item-id"));
-			await this.actor.updateEmbeddedDocuments("Item", [this._toggleStashed(li.data("item-id"), item)]);
-		});
-
 		// * Toggle Equip Inventory Item
 		html.find(".item-toggle").click(async ev => {
+			ev.preventDefault();
+			ev.stopPropagation();
 			const li = $(ev.currentTarget).parents(".item");
 			const item = this.actor.items.get(li.data("item-id"));
 			await item.update({"system.equipped": !item.system.equipped});
-		});
-
-		// * Toggle Favorite Inventory Item
-		html.find(".item-favorite").click(async ev => {
-			const li = $(ev.currentTarget).parents(".item");
-			const item = this.actor.items.get(li.data("item-id"));
-			await this.actor.updateEmbeddedDocuments("Item", [this._toggleFavorite(li.data("item-id"), item)]);
 		});
 
 		// * INJURIES
@@ -618,49 +610,58 @@ export default class ACActorSheet
 		const truthsMenu = [
 			{
 				icon: '<i class="fas fa-edit"></i>',
-				name: "",
-				callback: t => {
-					this._onTruthEdit(t.dataset);
+				label: "",
+				onClick: (event, target) => {
+					this._onTruthEdit(target.dataset);
 				},
 			},
 			{
 				icon: '<i class="fas fa-trash"></i>',
-				name: "",
-				callback: t => {
-					this._onTruthDelete(t.dataset);
+				label: "",
+				onClick: (event, target) => {
+					this._onTruthDelete(target.dataset);
 				},
 			},
 		];
 
 		new contextMenu(html.get(0), ".truth-edit", truthsMenu, {jQuery: false});
 
-
 		const editableItemsMenu = [
 			{
 				icon: '<i class="fas fa-comment"></i>',
-				name: "",
-				callback: t => {
-					this._onPostItem(t.dataset.itemId);
+				label: "",
+				onClick: (event, target) => {
+					this._onPostItem(target.dataset.itemId);
 				},
 			},
 			{
 				icon: '<i class="fas fa-edit"></i>',
-				name: "",
-				callback: t => {
-					this._editOwnedItemById(t.dataset.itemId);
+				label: "",
+				onClick: (event, target) => {
+					this._editOwnedItemById(target.dataset.itemId);
+				},
+			},
+			{
+				icon: '<i class="fas fa-briefcase"></i>',
+				label: "",
+				onClick: (event, target) => {
+					this._toggleStashed(target.dataset.itemId);
+				},
+				visible: target => {
+					const item = this.actor.items.get(target.dataset.itemId);
+					return item.system.stashed !== null;
 				},
 			},
 			{
 				icon: '<i class="fas fa-trash"></i>',
-				name: "",
-				callback: t => {
-					this._deleteOwnedItemById(t.dataset.itemId);
+				label: "",
+				onClick: (event, target) => {
+					this._deleteOwnedItemById(target.dataset.itemId);
 				},
 			},
 		];
 
 		new contextMenu(html.get(0), ".editable-item", editableItemsMenu, {jQuery: false});
-
 
 		// ! DON'T LET NUMBER FIELDS EMPTY
 		const numInputs = document.querySelectorAll("input[type=number]");
@@ -689,14 +690,15 @@ export default class ACActorSheet
 		item.sendToChat();
 	}
 
-	// * UTILS
-	_clearTextAreaText(txt) {
-		txt.trim();
-		txt = txt.replace(/  +/g, " ");
-		// ! replace new lines with encided \n so stupid textarea doesn't break
-		txt = txt.replace(/(?:\r\n|\r|\n)/g, "&#13;&#10;");
-		return txt;
-	}
+	// // * UTILS
+	// _clearTextAreaText(txt) {
+	// 	txt.trim();
+	// 	txt = txt.replace(/  +/g, " ");
+	// 	// ! replace new lines with encided \n so stupid textarea doesn't break
+	// 	txt = txt.replace(/(?:\r\n|\r|\n)/g, "&#13;&#10;");
+	// 	return txt;
+	// }
+
 
 	/**
      * Handle creating a new Owned Item for the actor using initial data defined in the HTML dataset
@@ -725,10 +727,10 @@ export default class ACActorSheet
 		newItem.sheet.render(true);
 	}
 
+
 	async _onRightClickDelete(itemId) {
 		const item = this.actor.items.get(itemId);
 		await item.delete();
-		// li.slideUp(200, () => this.render(false));
 	}
 
 
@@ -802,12 +804,14 @@ export default class ACActorSheet
 		ac2d20.dialogs.DialogEditTruth.createDialog({actorUuid});
 	}
 
+
 	async _onTruthDelete(data) {
 		const currentTruths = foundry.utils.duplicate(this.actor.system.truths);
 		currentTruths.splice(data.truthIndex, 1);
 
 		this.actor.update({"system.truths": currentTruths});
 	}
+
 
 	async _onTruthEdit(data) {
 		const actorUuid = this.actor.uuid;
@@ -822,23 +826,9 @@ export default class ACActorSheet
 
 
 	// Toggle Stashed Item
-	_toggleStashed(id, item) {
-		return {
-			_id: id,
-			data: {
-				stashed: !item.system.stashed,
-			},
-		};
-	}
-
-	// Toggle Favorite
-	_toggleFavorite(id, item) {
-		return {
-			_id: id,
-			data: {
-				favorite: !item.system.favorite,
-			},
-		};
+	_toggleStashed(itemId) {
+		const item = this.actor.items.get(itemId);
+		item.update({"system.stashed": !item.system.stashed});
 	}
 
 }

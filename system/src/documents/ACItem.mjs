@@ -24,6 +24,9 @@ export default class ACItem extends Item {
 
 	async deleteFocus(_index) {
 		let focuses = this.system.focuses;
+		focuses = focuses.sort(
+			(a, b) => a.title.localeCompare(b.title)
+		);
 		focuses.splice(_index, 1);
 		let updatedItem = { "_id": this.id, "system.focuses": focuses };
 		await this.update(updatedItem);
@@ -48,44 +51,66 @@ export default class ACItem extends Item {
 	/** @override */
 	prepareData() {
 		super.prepareData();
-	}
 
-
-	/**
-     * Handle clickable rolls.
-     * @param {Event} event   The originating click event
-     * @private
-     */
-	async roll() {
-		// Initialize chat data
-		const speaker = ChatMessage.getSpeaker({ actor: this.actor });
-		const rollMode = game.settings.get("core", "rollMode");
-		const label = `[${this.type}] ${this.name}`;
-
-		// If there's no roll data, send a chat message.
-		if (!this.system.formula) {
-			ChatMessage.create({
-				speaker: speaker,
-				rollMode: rollMode,
-				flavor: label,
-				content: this.system.description ?? "",
-			});
-		}
-		// Otherwise, create a roll and send a chat message from it.
-		else {
-			// Retrieve roll data.
-			const rollData = this.getRollData();
-
-			// Invoke the roll and submit it to chat.
-			const roll = new Roll(rollData.item.formula, rollData).roll();
-			roll.toMessage({
-				speaker: speaker,
-				rollMode: rollMode,
-				flavor: label,
-			});
-			return roll;
+		if (this.system.skill !== "" && this.system.focus === "") {
+			switch (this.system.skill) {
+				case "Academia":
+					this.system.focus = "Occultism";
+					break;
+				case "Observation":
+					this.system.focus = "Instincts";
+					break;
+				case "Persuasion":
+					this.system.focus = "Invocation";
+					break;
+				case "Resilience":
+					this.system.focus = "Discipline";
+					break;
+				case "Survival":
+					this.system.focus = "Mysticism";
+					break;
+				default:
+					break;
+			}
 		}
 	}
+
+
+	// /**
+	//  * Handle clickable rolls.
+	//  * @param {Event} event   The originating click event
+	//  * @private
+	//  */
+	// async roll() {
+	// 	// Initialize chat data
+	// 	const speaker = ChatMessage.getSpeaker({ actor: this.actor });
+	// 	const rollMode = game.settings.get("core", "rollMode");
+	// 	const label = `[${this.type}] ${this.name}`;
+
+	// 	// If there's no roll data, send a chat message.
+	// 	if (!this.system.formula) {
+	// 		ChatMessage.create({
+	// 			speaker: speaker,
+	// 			rollMode: rollMode,
+	// 			flavor: label,
+	// 			content: this.system.description ?? "",
+	// 		});
+	// 	}
+	// 	// Otherwise, create a roll and send a chat message from it.
+	// 	else {
+	// 		// Retrieve roll data.
+	// 		const rollData = this.getRollData();
+
+	// 		// Invoke the roll and submit it to chat.
+	// 		const roll = new Roll(rollData.item.formula, rollData).roll();
+	// 		roll.toMessage({
+	// 			speaker: speaker,
+	// 			rollMode: rollMode,
+	// 			flavor: label,
+	// 		});
+	// 		return roll;
+	// 	}
+	// }
 
 
 	async sendToChat() {
@@ -105,25 +130,31 @@ export default class ACItem extends Item {
 		itemData.name = this.name;
 		itemData.type = this.type;
 
-		const html = await foundry.applications.handlebars.renderTemplate(
-			"systems/ac2d20/templates/chat/item.hbs",
-			itemData
+		ac2d20.chat.renderChatMessage(
+			this.owner,
+			itemData,
+			"systems/ac2d20/templates/chat/item.hbs"
 		);
 
-		const chatData = {
-			user: game.user.id,
-			rollMode: game.settings.get("core", "rollMode"),
-			content: html,
-		};
+		// const html = await foundry.applications.handlebars.renderTemplate(
+		// 	"systems/ac2d20/templates/chat/item.hbs",
+		// 	itemData
+		// );
 
-		if (["gmroll", "blindroll"].includes(chatData.rollMode)) {
-			chatData.whisper = ChatMessage.getWhisperRecipients("GM");
-		}
-		else if (chatData.rollMode === "selfroll") {
-			chatData.whisper = [game.user];
-		}
+		// const mode = game.settings.get("core", "messageMode");
 
-		ChatMessage.create(chatData);
+		// const chatData = {
+		// 	content: html,
+		// 	flags: { "core.canPopout": true },
+		// 	flavor: undefined,
+		// 	rollMode: mode,
+		// 	style: CONST.CHAT_MESSAGE_STYLES.OTHER,
+		// 	user: game.user.id,
+		// };
+
+		// ChatMessage.applyMode(chatData, mode);
+
+		// ChatMessage.create(chatData);
 	}
 
 }

@@ -1,14 +1,19 @@
 <span>
 	<strong>
+		{{localize "AC2D20.TEMPLATES.RANGE"}}:
+	</strong>
+	{{localize (concat 'AC2D20.RANGE.' weapon.system.range)}}
+	|
+	<strong>
 		{{localize "AC2D20.WEAPONS.qualities"}}:
 	</strong>
 	{{{listWeaponQualities weapon.system.qualities}}}
-	|&nbsp;
+	|
 	<strong>
 		{{localize "AC2D20.TEMPLATES.Effects"}}:
 	</strong>
 	{{{listDamageEffects weapon.system.effect}}}
-	|&nbsp;
+	|
 	<strong>
 		{{localize "AC2D20.TEMPLATES.Salvo"}}:
 	</strong>
@@ -17,7 +22,7 @@
 	{{else}}
 		&mdash;
 	{{/if}}
-	|&nbsp;
+	|
 	<strong>
 		{{localize "AC2D20.TEMPLATES.Size"}}:
 	</strong>

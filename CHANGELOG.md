@@ -1,3 +1,27 @@
+## v11.9.0
+
+### Enhancement
+- [#142] Allow items to be Stashed and not count towards encumbrance
+- [#203] Add Active Effect support for modifying Carry Capacity (this can now been done using the `system.carryCapacity.mod` key)
+- [#207] Show NPC weapon ranges on the sheet
+
+### Bugfix
+- [#148] GM only rolls are still visible by the player rolling
+- [#200] Spell export to Chat : use of english attribute, not localisation
+- [#204] Manually rolled Stress Dice output display issue
+- [#206] Combat Tracker can't remove combatants or mark them as defeated
+- [#208] Minor bug with deleting foci from skills
+- [#209] Persistent X effect tooltip has wrong symbol
+
+### Chores
+- [#201] Merge new translations from Crowdin
+- [#210] Merge new translations from Crowdin
+- [#211] ContextMenuEntry#name is deprecated. Use ContextMenuEntry#label instead (*FoundryVTT v14 Compatibility*)
+- [#212] ContextMenuEntry#callback is deprecated. Use ContextMenuEntry#onClick instead (*FoundryVTT v14 Compatibility*)
+- [#213] Merge new translations from Crowdin
+
+---
+
 ## v11.8.2
 
 ### Bugfix

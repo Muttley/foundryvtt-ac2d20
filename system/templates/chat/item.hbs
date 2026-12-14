@@ -50,9 +50,9 @@
 	{{#if isSpell}}
 	<p>
 		<strong>{{localize "AC2D20.TEMPLATES.Skill"}}:</strong>
-		{{skill}}
+		{{localize (concat 'AC2D20.SKILL.' (toUpperCase skill))}}
 		{{#if focus}}
-		({{focus}})
+		({{localize (concat 'AC2D20.FOCUS.' focus)}})
 		{{/if}}
 	</p>
 	<p>

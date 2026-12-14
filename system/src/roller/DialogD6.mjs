@@ -54,10 +54,10 @@ export default class DialogD6 extends Dialog {
 						if (ac2d20Roll) {
 							rollOptions.ac2d20Roll = ac2d20Roll;
 
-							game.ac2d20.Roller2D20.addD6(rollOptions);
+							ac2d20.Roller2D20.addD6(rollOptions);
 						}
 						else {
-							game.ac2d20.Roller2D20.rollD6(rollOptions);
+							ac2d20.Roller2D20.rollD6(rollOptions);
 						}
 					},
 				},
