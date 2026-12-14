@@ -1,6 +1,6 @@
-export class ACChat {
+export default class ACChat {
 
-	static async _renderChatMessage(
+	static async renderChatMessage(
 		actor,
 		data,
 		template,
@@ -9,28 +9,26 @@ export class ACChat {
 		const html = await foundry.applications.handlebars.renderTemplate(template, data);
 
 		if (!mode) {
-			mode = game.settings.get("core", "rollMode");
+			mode = game.settings.get("core", "messageMode");
 		}
 
 		const chatData = {
-			user: game.user.id,
+			content: html,
+			flags: { "core.canPopout": true },
+			flavor: data.flavor ?? undefined,
+			rollMode: mode,
 			speaker: ChatMessage.getSpeaker({
 				actor: actor,
 			}),
-			rollMode: mode,
-			content: html,
-			type: CONST.CHAT_MESSAGE_TYPES.OTHER,
+			style: data.style ?? CONST.CHAT_MESSAGE_STYLES.OTHER,
+			user: game.user.id,
 		};
 
-		if (["gmroll", "blindroll"].includes(chatData.rollMode)) {
-			chatData.whisper = ChatMessage.getWhisperRecipients("GM");
-		}
-		else if (chatData.rollMode === "selfroll") {
-			chatData.whisper = [game.user];
-		}
+		ChatMessage.applyMode(chatData, mode);
 
 		await ChatMessage.create(chatData);
 	}
+
 
 	static async onRenderChatMessage(message, html, data) {
 		ac2d20.logger.debug("Running renderChatMessageHTML hook");
@@ -92,7 +90,7 @@ export class ACChat {
 				const actorId = ac2d20Roll.actorId;
 				const itemId = ac2d20Roll.itemId;
 
-				game.ac2d20.DialogD6.createDialog({
+				ac2d20.DialogD6.createDialog({
 					ac2d20Roll,
 					actorId,
 					diceNum: 1,

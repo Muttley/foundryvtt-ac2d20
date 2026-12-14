@@ -6,6 +6,7 @@
 - [#207] Show NPC weapon ranges on the sheet
 
 ### Bugfix
+- [#148] GM only rolls are still visible by the player rolling
 - [#204] Manually rolled Stress Dice output display issue
 - [#206] Combat Tracker can't remove combatants or mark them as defeated
 - [#208] Minor bug with deleting foci from skills
@@ -16,6 +17,7 @@
 - [#210] Merge new translations from Crowdin
 - [#211] ContextMenuEntry#name is deprecated. Use ContextMenuEntry#label instead (*FoundryVTT v14 Compatibility*)
 - [#212] ContextMenuEntry#callback is deprecated. Use ContextMenuEntry#onClick instead (*FoundryVTT v14 Compatibility*)
+- [#213] Merge new translations from Crowdin
 
 ---
 

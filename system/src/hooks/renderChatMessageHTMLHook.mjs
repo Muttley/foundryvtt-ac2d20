@@ -1,4 +1,4 @@
-import { ACChat } from "../system/ACChat.mjs";
+import ACChat from "../system/ACChat.mjs";
 
 export const renderChatMessageHTMLHook = {
 	attach: () => {

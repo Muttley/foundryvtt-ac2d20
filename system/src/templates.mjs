@@ -19,7 +19,7 @@ export const preloadHandlebarsTemplates = async function() {
 		"systems/ac2d20/templates/actor/parts/actor-weapons.hbs",
 		"systems/ac2d20/templates/actor/parts/npc-abilities.hbs",
 		"systems/ac2d20/templates/actor/parts/npc-header.hbs",
-		"systems/ac2d20/templates/actor/parts/simple-expandable-item.hbs",
+		// "systems/ac2d20/templates/actor/parts/simple-expandable-item.hbs",
 		"systems/ac2d20/templates/actor/parts/vehicle-abilities.hbs",
 		"systems/ac2d20/templates/actor/parts/vehicle-header.hbs",
 		"systems/ac2d20/templates/item/parts/item-effects.hbs",

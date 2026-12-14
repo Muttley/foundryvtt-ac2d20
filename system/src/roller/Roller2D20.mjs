@@ -21,7 +21,7 @@ export default class Roller2D20 {
 		let roll = new Roll(formula);
 
 		await roll.evaluate();
-		this.showDiceSoNice(roll);
+		// this.showDiceSoNice(roll);
 
 		let newRollName = `${ac2d20Roll.rollName} [+${diceNum}@s]`;
 		let oldDiceRolled = ac2d20Roll.diceRolled;
@@ -224,7 +224,7 @@ export default class Roller2D20 {
 
 		let _roll = new Roll(formula);
 		await _roll.evaluate();
-		this.showDiceSoNice(_roll);
+		// this.showDiceSoNice(_roll);
 
 		await Roller2D20.parseD20Roll({
 			rollName: `${rollName} [re-roll]`,
@@ -256,7 +256,7 @@ export default class Roller2D20 {
 		let _roll = new Roll(formula);
 
 		await _roll.evaluate();
-		this.showDiceSoNice(_roll);
+		// this.showDiceSoNice(_roll);
 
 		await Roller2D20.parseD6Roll({
 			rollName: `${rollName} [re-roll]`,
@@ -290,7 +290,7 @@ export default class Roller2D20 {
 		const roll = new Roll(formula);
 
 		await roll.evaluate();
-		this.showDiceSoNice(roll);
+		// this.showDiceSoNice(roll);
 
 		await Roller2D20.parseD20Roll({
 			actorId,
@@ -314,7 +314,7 @@ export default class Roller2D20 {
 		const roll = new Roll(formula);
 
 		await roll.evaluate();
-		this.showDiceSoNice(roll);
+		// this.showDiceSoNice(roll);
 
 		await Roller2D20.parseD6Roll({
 			actorId: actorId,
@@ -376,21 +376,19 @@ export default class Roller2D20 {
 			rollName,
 		};
 
-		const speaker = {actor: actorId};
-
-		const { whisper, blind } = this.getRollModeSettings();
+		const actor = await fromUuid(actorId);
 
 		const chatData = {
-			blind,
 			content: html,
-			flags: { ac2d20Roll },
-			roll,
-			rollMode: game.settings.get("core", "rollMode"),
-			speaker,
+			flags: { ac2d20Roll, "core.canPopout": true },
+			rolls: [roll],
+			speaker: ChatMessage.getSpeaker({
+				actor,
+			}),
 			user: game.user.id,
-			whisper,
 		};
 
+		ChatMessage.applyMode(chatData, game.settings.get("core", "messageMode"));
 		await ChatMessage.create(chatData);
 	}
 
@@ -436,38 +434,20 @@ export default class Roller2D20 {
 			successThreshold,
 		};
 
-		const speaker = {actor: actorId};
-
-		const { whisper, blind } = this.getRollModeSettings();
+		const actor = await fromUuid(actorId);
 
 		let chatData = {
-			blind,
 			content: html,
-			flags: { ac2d20Roll },
-			roll,
-			rollMode: game.settings.get("core", "rollMode"),
-			speaker,
+			flags: { ac2d20Roll, "core.canPopout": true },
+			rolls: [roll],
+			speaker: ChatMessage.getSpeaker({
+				actor,
+			}),
 			user: game.user.id,
-			whisper,
 		};
-
+		ChatMessage.applyMode(chatData, game.settings.get("core", "messageMode"));
 		await ChatMessage.create(chatData);
 	}
 
-
-	/**
-	 * Add support for the Dice So Nice module
-	 * @param {Object} roll
-	 * @param {String} rollMode
-	 */
-	static async showDiceSoNice(roll) {
-		if (game.modules.get("dice-so-nice")
-			&& game.modules.get("dice-so-nice").active
-		) {
-			const { whisper, blind } = Roller2D20.getRollModeSettings();
-
-			await game.dice3d.showForRoll(roll, game.user, true, whisper, blind);
-		}
-	}
 }
 
